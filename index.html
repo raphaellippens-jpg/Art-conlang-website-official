@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ārt — Language Platform</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#home" class="brand" id="brand-link">
+        <span class="brand-mark">Ā</span>
+        <span id="brand-title">Ārt</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button type="button" class="nav-btn active" data-view="home">Home</button>
+        <button type="button" class="nav-btn" data-view="pronunciation">Pronunciation</button>
+        <button type="button" class="nav-btn" data-view="dictionary">Dictionary</button>
+        <button type="button" class="nav-btn" data-view="grammar">Grammar</button>
+      </nav>
+      <div class="lang-switcher">
+        <span id="lang-label">Language:</span>
+        <button type="button" class="lang-btn" data-lang="nl">NL</button>
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="es">ES</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view active">
+      <div class="home-hero">
+        <h1 id="home-title">Welcome to Ārt</h1>
+        <p id="home-subtitle">Select a sector in the circle to begin.</p>
+
+        <!-- Exact 3 equal 120° sectors circular navigation menu -->
+        <div class="circle-menu-wrapper">
+          <svg class="circle-svg" viewBox="0 0 500 500" role="navigation" aria-label="Circular navigation menu">
+            <!-- Sector 1: Top-Right (-90° to 30°) — Pronunciation -->
+            <g class="sector-group" id="sector-pron" tabindex="0" role="button" aria-label="Pronunciation">
+              <path d="M 250 250 L 250 20 A 230 230 0 0 1 449.19 365 Z" fill="#1f4e5f" stroke="#f6f4ef" stroke-width="5"/>
+              <text x="358" y="190" class="sector-label" id="sector-label-pron" transform="rotate(30 358 190)">Pronunciation</text>
+            </g>
+
+            <!-- Sector 2: Bottom (30° to 150°) — Dictionary -->
+            <g class="sector-group" id="sector-dict" tabindex="0" role="button" aria-label="Dictionary">
+              <path d="M 250 250 L 449.19 365 A 230 230 0 0 1 50.81 365 Z" fill="#9c4a2e" stroke="#f6f4ef" stroke-width="5"/>
+              <text x="250" y="400" class="sector-label" id="sector-label-dict">Dictionary</text>
+            </g>
+
+            <!-- Sector 3: Top-Left (150° to 270°) — Grammar -->
+            <g class="sector-group" id="sector-gram" tabindex="0" role="button" aria-label="Grammar">
+              <path d="M 250 250 L 50.81 365 A 230 230 0 0 1 250 20 Z" fill="#496a48" stroke="#f6f4ef" stroke-width="5"/>
+              <text x="142" y="190" class="sector-label" id="sector-label-gram" transform="rotate(-30 142 190)">Grammar</text>
+            </g>
+
+            <!-- Center Ārt Logo Hub -->
+            <g class="center-hub" id="center-hub">
+              <circle cx="250" cy="250" r="68" fill="#ffffff" stroke="#c9973e" stroke-width="6"/>
+              <text x="250" y="261" text-anchor="middle" font-family="Georgia, serif" font-size="38" font-weight="bold" fill="#1c1f24">Ārt</text>
+            </g>
+          </svg>
+        </div>
+
+        <p class="home-hint" id="home-hint">Click one of the three sectors or use the navigation bar above.</p>
+      </div>
+
+      <div class="home-descs">
+        <div class="desc-item">
+          <h3 id="desc-pron-title">Pronunciation</h3>
+          <p id="desc-pron-body">Explore the Ārt alphabet, vowel sounds, consonants and pronunciation rules.</p>
+        </div>
+        <div class="desc-item dict">
+          <h3 id="desc-dict-title">Dictionary</h3>
+          <p id="desc-dict-body">Search and discover Dutch–Ārt vocabulary.</p>
+        </div>
+        <div class="desc-item gram">
+          <h3 id="desc-gram-title">Grammar</h3>
+          <p id="desc-gram-body">Understand the rules governing Ārt words and sentences.</p>
+        </div>
+      </div>
+
+      <!-- Bonus Feature: Ārt Sentence & Abbreviation Builder -->
+      <section class="card">
+        <span class="badge" id="surprise-badge">Bonus Feature</span>
+        <h2 id="surprise-title">Ārt Sentence & Abbreviation Builder</h2>
+        <p id="surprise-desc" style="color:var(--text-muted);margin-top:0;"></p>
+        <div id="lab-container"></div>
+      </section>
+    </section>
+
+    <!-- PRONUNCIATION VIEW -->
+    <section id="view-pronunciation" class="view">
+      <div id="pronunciation-content"></div>
+    </section>
+
+    <!-- DICTIONARY VIEW -->
+    <section id="view-dictionary" class="view">
+      <div id="dictionary-content"></div>
+    </section>
+
+    <!-- GRAMMAR VIEW -->
+    <section id="view-grammar" class="view">
+      <div id="grammar-content"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span id="footer-text">Ārt Language Platform — Works fully offline. No external dependencies.</span>
+  </footer>
+
+  <script src="dictionary.js"></script>
+  <script src="translations.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
